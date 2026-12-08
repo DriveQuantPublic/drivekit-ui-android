@@ -51,7 +51,6 @@ internal class TripSimulatorActivity : AppCompatActivity() {
         binding.button.injectContent {
             DKPrimaryButton(getString(R.string.trip_simulator_start_button)) {
                 when {
-                    viewModel.shouldShowDeveloperModeErrorMessage() -> showErrorPopup(R.string.trip_simulator_error_dev_mode)
                     viewModel.shouldShowMockLocationErrorMessage() -> showErrorPopup(R.string.trip_simulator_error_mock_location)
                     !viewModel.isAutoStartEnabled(this@TripSimulatorActivity) -> showErrorPopup(R.string.trip_simulator_error_auto_mode)
                     !viewModel.hasVehicleAutoStartMode() -> showErrorPopup(R.string.trip_simulator_error_vehicle_disabled)
@@ -85,9 +84,6 @@ internal class TripSimulatorActivity : AppCompatActivity() {
             if (viewModel.shouldShowMockLocationErrorMessage()) {
                 visibility = View.VISIBLE
                 text = getString(R.string.trip_simulator_error_mock_location)
-                if (viewModel.shouldShowDeveloperModeErrorMessage()) {
-                    text = getString(R.string.trip_simulator_error_dev_mode)
-                }
             } else {
                 visibility = View.GONE
             }
